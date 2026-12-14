@@ -97,4 +97,4 @@ diff --git a/src/compiler/nir/nir_search.h b/src/compiler/nir/nir_search.h
 +   unsigned num_filter_entries;
     unsigned num_filtered_states;
     const uint16_t *table;
-    /* If not NULL, table only holds the distinct rows indexed by the last
+    const uint16_t *rows;
