@@ -51,11 +51,12 @@ ninja -C build
 runtime (see `include/uam2rt.h`). This adds ~4.5MB to the output nro, so it's best if you can
 pre-compile shaders beforehand with uam2. libuam2rt exists for the scenarios when that isn't possible.
 
-This requires devkitA64, libounce, and a rust toolchain (rustc >= 1.85) with the `rust-src` component.
+This requires devkitA64, libounce, and a rust 1.98.1 toolchain with the `rust-src` component.
 
 To build:
 ```
-rustup component add rust-src
+rustup toolchain install 1.98.1 --component rust-src
+export RUSTUP_TOOLCHAIN=1.98.1
 ./cross/rust/build-std-sysroot.sh
 meson setup build-switch2 --cross-file cross/switch2.cross -Druntime=true
 ninja -C build-switch2 install
