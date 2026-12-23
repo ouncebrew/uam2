@@ -4,6 +4,11 @@ here="$(cd "$(dirname "$0")" && pwd)"
 : "${DEVKITPRO:=/opt/devkitpro}"
 export RUSTC_BOOTSTRAP=1 RUST_TARGET_PATH="$here"
 
+if [ ! -e "$here/sysroot/rustc-version" ]; then
+	echo "error: The Rust sysroot isn't present. Please run $here/build-std-sysroot.sh" >&2
+	exit 1
+fi
+
 args=()
 while [ $# -gt 0 ]; do
 	case "$1" in
